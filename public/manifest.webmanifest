@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "scope": "./",
+  "name": "OmniScribe",
+  "short_name": "OmniScribe",
+  "description": "Extract multilingual text and Unicode emojis from image batches with the Google Gemini API. Export to TXT, Markdown, JSON, or PDF.",
+  "lang": "en",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070A11",
+  "theme_color": "#070A11",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

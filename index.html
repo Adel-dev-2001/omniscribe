@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--CSP_META-->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>__APP_NAME__</title>
+    <link rel="canonical" href="__SITE_URL__" />
+
+    <meta name="description" content="__APP_DESCRIPTION__" />
+    <meta name="author" content="__APP_AUTHOR__" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070A11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)" />
+    <meta name="application-name" content="__APP_NAME__" />
+    <meta name="apple-mobile-web-app-title" content="__APP_NAME__" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:title" content="__APP_TITLE__" />
+    <meta property="og:description" content="__APP_DESCRIPTION__" />
+    <meta property="og:image" content="__SITE_URL__og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="__APP_TITLE__" />
+    <meta property="og:site_name" content="__APP_NAME__" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__APP_TITLE__" />
+    <meta name="twitter:description" content="__APP_DESCRIPTION__" />
+    <meta name="twitter:image" content="__SITE_URL__og-image.png" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "__APP_NAME__",
+          "url": "__SITE_URL__",
+          "codeRepository": "__REPO_URL__",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web Browser",
+          "license": "https://opensource.org/licenses/MIT",
+          "softwareVersion": "__APP_VERSION__",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "__APP_DESCRIPTION__",
+          "author": {
+            "@type": "Person",
+            "name": "__APP_AUTHOR__",
+            "url": "__AUTHOR_URL__",
+            "sameAs": [
+              "__AUTHOR_URL__"
+            ],
+            "knowsLanguage": ["ar", "en", "ru"]
+          },
+          "featureList": [
+            "Uses one stable Gemini model (Gemini 3.5 Flash-Lite)",
+            "Grapheme-based Unicode emoji and ZWJ sequence extraction",
+            "Batch export to TXT, Markdown, JSON, and PDF",
+            "Direct browser-to-Google HTTPS requests without an app backend",
+            "Sequential batch queue for up to 20 images with offline demo mode"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "__APP_NAME__",
+          "url": "__SITE_URL__",
+          "description": "__APP_DESCRIPTION__",
+          "inLanguage": ["en", "ru", "ar"]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#070A11] dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-sky-500 selection:text-white min-h-screen">
+    <div id="root"></div>
+    <noscript>
+      <main class="max-w-3xl mx-auto px-6 py-12 space-y-8">
+        <header class="space-y-3">
+          <h1 class="text-3xl font-bold">__APP_NAME__: Browser OCR and Unicode Extractor</h1>
+          <p>__APP_DESCRIPTION__</p>
+          <p>JavaScript is required to use the interactive __APP_NAME__ workspace. Enable JavaScript in your browser to upload images, run Gemini OCR, edit extracted text, and export documents.</p>
+        </header>
+        <section class="space-y-2">
+          <h2 class="text-xl font-semibold">Features</h2>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Uses one stable Gemini model, Gemini 3.5 Flash-Lite, with automatic rate-limit wait and retry.</li>
+            <li>Preserves Unicode emojis, flags, ZWJ sequences, and mixed English, Russian, and Arabic scripts.</li>
+            <li>Processes sequential batches of up to 20 raster images (10 MB max each) with abort support.</li>
+            <li>Runs directly in the browser with no backend server and exports to TXT, Markdown, JSON, or image-based PDF.</li>
+          </ul>
+        </section>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold">Frequently Asked Questions</h2>
+          <article>
+            <h3 class="font-semibold">Which Gemini model is used?</h3>
+            <p>OmniScribe uses one fixed Gemini model, Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite). Every extraction and export comes from the same model, and short per-minute rate limits wait and retry the same image automatically.</p>
+          </article>
+          <article>
+            <h3 class="font-semibold">How are my API key and images handled?</h3>
+            <p>There is no backend server. Your API key stays in sessionStorage by default (or localStorage if you opt in) and travels directly to Google in the x-goog-api-key HTTPS header along with your uploaded images.</p>
+          </article>
+          <article>
+            <h3 class="font-semibold">Can I export all 20 images into one file?</h3>
+            <p>Yes. Completed results can be exported together as TXT, Markdown, JSON, or an image-based PDF.</p>
+          </article>
+        </section>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
