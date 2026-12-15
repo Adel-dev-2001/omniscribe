@@ -42,7 +42,7 @@ Key storage and transmission:
 
 CSP constraints on static hosting:
 
-- `style-src` includes `'unsafe-inline'` because `html2canvas` injects a runtime `<style>` element during client-side PDF capture and static GitHub Pages hosting cannot attach per-request CSP nonces. Our application code uses DOM construction (`createElement` + `textContent`) rather than `innerHTML` for PDF rendering.
+- `style-src` includes `'unsafe-inline'` because `html2canvas` injects a runtime `<style>` element during client-side PDF capture and static GitHub Pages hosting cannot attach per-request CSP nonces. The application code uses DOM construction (`createElement` + `textContent`) rather than `innerHTML` for PDF rendering.
 - A `<meta http-equiv="Content-Security-Policy">` tag cannot enforce `frame-ancestors` (a browser specification limit; GitHub Pages does not allow custom HTTP response headers).
 
 ## Scope

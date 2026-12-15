@@ -20,7 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Russian documentation in `README.ru.md` and reviewer notes, model overview, rate-limit retry guide, and troubleshooting table in `README.md`.
 
 ### Changed
-- Simplified `src/api/gemini/client.ts` to call `gemini-3.5-flash-lite` only, omitting sampling parameters (`temperature`, `topP`) per Gemini 3 guidance, sending `thinkingLevel: "low"` with HTTP `400` strategy retries, mapping `404` to `model_unavailable`, and classifying `429` daily vs per-minute responses.
+- Simplified `src/api/gemini/client.ts` to call `gemini-3.5-flash-lite` only, omitting sampling parameters (`temperature`, `topP`) per Gemini 3.x guidance, sending `thinkingLevel: "low"` with HTTP `400` strategy retries, mapping `404` to `model_unavailable`, and classifying `429` daily vs per-minute responses.
 - Migrated settings storage to schema `omniscribe_settings_v9` (from `v8`, `v7`, and `v6`), dropping `selectedModel` and `autoDetectModel` while preserving preferences.
 - Replaced automatic settings-modal opening on `invalid_key` and `permission_denied` during extraction with the inline `ProblemBanner`.
 - Updated `SECURITY.md` for `2.6.x`, the single-model connection check, `v9` storage, and offline demo mode.

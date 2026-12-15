@@ -174,7 +174,7 @@ export const en: TranslationDictionary = {
   faqTitle: 'Frequently Asked Questions',
   faqSubtitle: 'Details about the model, credential storage, and exports.',
   q1: 'Which Gemini model is used?',
-  a1: 'OmniScribe uses one fixed stable model, Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite). Every extraction and export uses the same model, and short per-minute rate limits wait and retry the same image automatically.',
+  a1: 'OmniScribe uses one fixed stable model, Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite). Every extraction and export uses the same model, and on short per-minute rate limits, the app waits and retries the same image automatically.',
   q2: 'How are my API key and images handled?',
   a2: 'OmniScribe has no backend server. Your API key stays in sessionStorage by default (or localStorage if you opt in) and is sent directly to Google via the x-goog-api-key HTTPS header along with your uploaded images. Review Google Gemini API terms before uploading sensitive documents.',
   q3: 'Can I export all 20 images into one file?',

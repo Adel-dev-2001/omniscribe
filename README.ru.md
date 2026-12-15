@@ -90,3 +90,7 @@ OmniScribe использует одну фиксированную модель
 - Ограничение размера изображения до `2048 px` перед отправкой не проходило сравнительного тестирования точности на плотных текстах.
 - Тег `<meta>` CSP на GitHub Pages не поддерживает `frame-ancestors`, а `style-src` сохраняет `'unsafe-inline'` для `html2canvas`.
 - Для работы используются стандартные Web API: `Canvas`, `FileReader`, `fetch`, `AbortController` и `Intl.Segmenter` (с запасным вариантом при отсутствии).
+
+## Лицензия
+
+Распространяется под [лицензией MIT](LICENSE). Список изменений см. в [CHANGELOG.md](CHANGELOG.md).

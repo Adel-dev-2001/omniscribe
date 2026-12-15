@@ -39,7 +39,7 @@ export const ar: TranslationDictionary = {
   clearKeyBtn: 'مسح',
   currentModel: 'النموذج',
   modelConfigTitle: 'إعداد مفتاح Google Gemini API',
-  settingsSubtitle: 'يستخدم نموذج Gemini مستقر واحد، Gemini 3.5 Flash-Lite.',
+  settingsSubtitle: 'يستخدم نموذجاً مستقراً واحداً من Gemini، هو Gemini 3.5 Flash-Lite.',
   modelCardTitle: 'النموذج',
   modelFixedNote: 'يستخدم هذا التطبيق هذا النموذج فقط.',
 
@@ -154,7 +154,7 @@ export const ar: TranslationDictionary = {
   featuresSubtitle: 'استخراج النصوص ورموز الإيموجي مباشرة من المتصفح عبر Google Gemini REST API.',
   f1Title: 'نموذج Gemini ثابت',
   f1Desc:
-    'يستخدم نموذج Gemini مستقر واحد هو Gemini 3.5 Flash-Lite، بحيث تصدر كل النتائج والملفات المصدّرة من النموذج نفسه دون استعلام قائمة النماذج.',
+    'يستخدم نموذجاً مستقراً واحداً من Gemini هو Gemini 3.5 Flash-Lite، بحيث تصدر كل النتائج والملفات المصدّرة من النموذج نفسه دون استعلام قائمة النماذج.',
   f1Tag: 'Flash-Lite',
   f2Title: 'تحليل Unicode والإيموجي',
   f2Desc:
@@ -174,7 +174,7 @@ export const ar: TranslationDictionary = {
   q1: 'ما نموذج Gemini المستخدم؟',
   a1: 'يستخدم OmniScribe نموذجاً ثابتاً ومستقراً واحداً هو Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite). تستخدم كل عمليات الاستخراج والتصدير النموذج نفسه، وعند بلوغ حد الدقائق المؤقت ينتظر التطبيق ويعيد محاولة الصورة نفسها تلقائياً.',
   q2: 'كيف يتم التعامل مع مفتاح API والصور المرفوعة؟',
-  a2: 'لا يملك OmniScribe خادماً خلفياً. يبقى مفتاح API في sessionStorage افتراضياً (أو localStorage عند اختيار التذكّر) ويُرسل مباشرة إلى Google عبر الهيدر x-goog-api-key بـ HTTPS مع الصور المرفوعة. راجع شروط Gemini API قبل رفع مستندات حساسة.',
+  a2: 'لا يملك OmniScribe خادماً خلفياً. يبقى مفتاح API في sessionStorage افتراضياً (أو localStorage عند اختيار التذكّر) ويُرسل مباشرة إلى Google عبر ترويسة HTTPS (x-goog-api-key) مع الصور المرفوعة. راجع شروط Gemini API قبل رفع مستندات حساسة.',
   q3: 'هل يمكنني تصدير كل الـ 20 صورة في ملف واحد؟',
   a3: 'نعم. يمكن تصدير النتائج المكتملة في ملف واحد بصيغة TXT أو Markdown أو JSON أو PDF مبني على الصور مع البيانات الوصفية والإحصائيات.',
   q4: 'هل يعمل التطبيق في بلدي؟',

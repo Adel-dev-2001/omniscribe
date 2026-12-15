@@ -95,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLaunchWorkspace }) =
                     <Icon className="w-4 h-4" />
                   </div>
                   <div
-                    className={`text-lg font-black text-slate-900 dark:text-white ${item.hoverText} transition-colors`}
+                    className={`text-base md:text-[15px] font-black ltr:tracking-tight lg:whitespace-nowrap leading-snug text-slate-900 dark:text-white ${item.hoverText} transition-colors`}
                   >
                     {item.title}
                   </div>
