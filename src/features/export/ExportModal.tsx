@@ -76,7 +76,13 @@ const ExportModalContent: React.FC<ExportModalContentProps> = ({ images, onClose
   };
 
   return (
-    <Modal isOpen onClose={onClose} ariaLabel={t.exportModalTitle} maxWidthClassName="max-w-xl">
+    <Modal
+      isOpen
+      onClose={onClose}
+      ariaLabel={t.exportModalTitle}
+      maxWidthClassName="max-w-xl"
+      className="max-h-[90vh]"
+    >
       <ModalHeader
         icon={<Layers className="w-5 h-5" />}
         iconClassName="bg-sky-100 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400"
@@ -86,7 +92,7 @@ const ExportModalContent: React.FC<ExportModalContentProps> = ({ images, onClose
         onClose={onClose}
       />
 
-      <div className="p-6 space-y-5">
+      <div className="flex-1 overflow-y-auto p-6 space-y-5">
         <FormatPicker value={config.format} onChange={(format) => updateConfig({ format })} />
         <ExportOptionsForm config={config} onChange={updateConfig} />
       </div>

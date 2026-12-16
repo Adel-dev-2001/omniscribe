@@ -15,7 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Automatic bounded wait-and-retry on short per-minute HTTP `429` responses (reported delay or `60 s` default plus a `1 s` margin, `65 s` cap checked before margin, at most `5` waits per batch, abortable via **Stop**) retrying the same queued image.
 - Single abortable `2 s` retry on transient HTTP `500`, `502`, `503`, and `504` responses from `generateContent` without counting against rate-limit waits.
 - Two-consecutive `network`/`timeout` failure batch stop rule.
-- Offline demo mode (`src/features/demo/`) with locally rendered `1200x340` English, Russian, and Arabic canvas sample images (auto-fitted 24–36 px font via `fitFontSize`), explicit `demo (sample data, no API call)` attribution, keyboard focus management, and zero network requests.
+- Offline demo mode (`src/features/demo/`) with locally rendered `1200x340` English, Russian, and Arabic canvas sample images (auto-fitted 24-36 px font via `fitFontSize`), explicit `demo (sample data, no API call)` attribution, keyboard focus management, and zero network requests.
 - "Does it work in my country?" FAQ entry in English, Russian, and Arabic.
 - Russian documentation in `README.ru.md` and reviewer notes, model overview, rate-limit retry guide, and troubleshooting table in `README.md`.
 

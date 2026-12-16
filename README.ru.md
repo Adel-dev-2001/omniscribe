@@ -91,6 +91,10 @@ OmniScribe использует одну фиксированную модель
 - Тег `<meta>` CSP на GitHub Pages не поддерживает `frame-ancestors`, а `style-src` сохраняет `'unsafe-inline'` для `html2canvas`.
 - Для работы используются стандартные Web API: `Canvas`, `FileReader`, `fetch`, `AbortController` и `Intl.Segmenter` (с запасным вариантом при отсутствии).
 
+## Сведения о разработке
+
+OmniScribe спроектирован, протестирован и проверен автором (Adel Mohamed) с широким использованием ИИ-ассистентов для написания кода, рефакторинга, тестов и документации. Каждый релиз проверяется строгой проверкой типов TypeScript, ESLint, Prettier, модульными и компонентными тестами Vitest, производственной сборкой Vite, GitHub Actions CI и ручным тестированием.
+
 ## Лицензия
 
 Распространяется под [лицензией MIT](LICENSE). Список изменений см. в [CHANGELOG.md](CHANGELOG.md).

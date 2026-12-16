@@ -209,7 +209,7 @@ const ResultModalContent: React.FC<ResultModalContentProps> = ({
           <span className="flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5 text-sky-500" />
             {t.processedByFooter}
-            {image.modelUsed ? ` (${image.modelUsed})` : ''}
+            {image.modelUsed ? ` / ${image.modelUsed}` : ''}
           </span>
         )}
         <Button

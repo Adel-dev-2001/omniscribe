@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#070A11]/80 backdrop-blur-xl transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 flex-shrink-0">
             <a href="#top" className="flex items-center gap-2.5 group">
               <Logo size={32} />
               <span className="text-lg font-black ltr:tracking-tight bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 bg-clip-text text-transparent">
@@ -53,17 +53,20 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <a
               href="#studio"
-              className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+              className="whitespace-nowrap hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
             >
               {t.navWorkspace}
             </a>
             <a
               href="#features"
-              className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+              className="whitespace-nowrap hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
             >
               {t.navFeatures}
             </a>
-            <a href="#faq" className="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+            <a
+              href="#faq"
+              className="whitespace-nowrap hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+            >
               {t.navFaq}
             </a>
           </nav>
@@ -74,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onOpenModelModal}
               aria-label={t.modelConfigTitle}
               title={t.modelConfigTitle}
-              className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all shadow-sm ${
+              className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all shadow-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
                 hasApiKey
                   ? 'border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
                   : 'border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100'
@@ -109,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({
                     aria-label={`${opt.label} - ${opt.nativeName}`}
                     aria-pressed={isSelected}
                     onClick={() => onSelectLanguage(opt.code)}
-                    className={`px-2 py-1 text-[11px] font-mono font-bold rounded-lg transition-colors ${
+                    className={`px-2 py-1 text-[11px] font-mono font-bold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
                       isSelected
                         ? 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-sm'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -125,6 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
               variant="icon"
               onClick={onToggleDarkMode}
               aria-label={t.toggleThemeLabel}
+              aria-pressed={settings.darkMode}
               title={t.toggleThemeLabel}
               className="border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
             >

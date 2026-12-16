@@ -54,7 +54,7 @@ export function generateMergedMarkdown(
       const timeSec = ((img.stats?.processingTimeMs || 0) / 1000).toFixed(2);
       const modelPart = img.modelUsed ? ` | ${t.exportModelLabel}: ${img.modelUsed}` : '';
       const processedPart = t.exportProcessedInLabel.replace('{seconds}', timeSec);
-      md += `*${img.mimeType}, ${sizeKB} KB | ${processedPart}${modelPart}*\n\n`;
+      md += `*${img.mimeType}, ${sizeKB} ${t.unitKb} | ${processedPart}${modelPart}*\n\n`;
     }
 
     md += `${fence}text\n`;

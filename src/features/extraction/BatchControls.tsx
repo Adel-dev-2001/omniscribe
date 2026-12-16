@@ -113,7 +113,7 @@ export const BatchControls: React.FC<BatchControlsProps> = ({
             variant="dangerOutline"
             onClick={onClearAll}
             disabled={isProcessingBatch}
-            className="flex-shrink-0"
+            className="flex-shrink-0 whitespace-nowrap"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>{t.clearAllBtn}</span>
@@ -123,7 +123,7 @@ export const BatchControls: React.FC<BatchControlsProps> = ({
             variant="secondary"
             onClick={onOpenExportModal}
             disabled={exportableCount === 0}
-            className="flex-shrink-0"
+            className="flex-shrink-0 whitespace-nowrap"
           >
             <Download className="w-4 h-4 text-sky-500" />
             <span>{t.exportMergedBtn}</span>
@@ -138,7 +138,7 @@ export const BatchControls: React.FC<BatchControlsProps> = ({
             <Button
               variant="dangerSolid"
               onClick={onStopBatch}
-              className="px-5 gap-2 flex-shrink-0"
+              className="px-5 gap-2 flex-shrink-0 whitespace-nowrap"
             >
               <StopCircle className="w-4 h-4 animate-pulse" />
               <span>{t.stopBtn}</span>
@@ -148,7 +148,7 @@ export const BatchControls: React.FC<BatchControlsProps> = ({
               variant="gradient"
               onClick={onExtractAll}
               disabled={pendingCount === 0}
-              className="px-5 gap-2 flex-shrink-0"
+              className="px-5 gap-2 flex-shrink-0 whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5 fill-white" />
               <span>{t.extractAllBtn}</span>

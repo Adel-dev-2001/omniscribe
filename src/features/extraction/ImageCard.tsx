@@ -176,7 +176,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
             </Button>
           </div>
           <p className="text-[11px] text-slate-400 dark:text-slate-500 font-mono truncate">
-            {(image.size / 1024).toFixed(1)} KB /{' '}
+            {(image.size / 1024).toFixed(1)} {t.unitKb} /{' '}
             {image.mimeType.replace('image/', '').toUpperCase()}
             {image.modelUsed ? ` / ${image.modelUsed}` : ''}
           </p>
@@ -251,7 +251,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
               <button
                 type="button"
                 onClick={() => onViewResult(image)}
-                className="flex items-center gap-1 text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+                className="flex items-center gap-1 text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
               >
                 <span>{t.viewResultBtn}</span>
                 <ExternalLink className="w-3 h-3" />

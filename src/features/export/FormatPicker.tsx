@@ -69,7 +69,7 @@ export const FormatPicker: React.FC<FormatPickerProps> = ({ value, onChange }) =
               role="radio"
               aria-checked={isSelected}
               onClick={() => onChange(fmt.id)}
-              className={`p-3.5 rounded-2xl border cursor-pointer transition-all text-start ${
+              className={`p-3.5 rounded-2xl border cursor-pointer transition-all text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
                 isSelected
                   ? 'border-sky-500 bg-sky-50/50 dark:bg-sky-950/40 ring-2 ring-sky-500/20'
                   : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 bg-white dark:bg-slate-950/40'

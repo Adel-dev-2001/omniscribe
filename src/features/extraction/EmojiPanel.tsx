@@ -32,7 +32,7 @@ export const EmojiPanel: React.FC<EmojiPanelProps> = ({ emojis }) => {
 
   return (
     <div className="p-3.5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50">
-      <div className="flex items-center justify-between text-xs font-bold text-amber-800 dark:text-amber-300 mb-2">
+      <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-amber-800 dark:text-amber-300 mb-2">
         <div className="flex items-center gap-1.5">
           <Smile className="w-4 h-4" />
           <span>
@@ -60,7 +60,7 @@ export const EmojiPanel: React.FC<EmojiPanelProps> = ({ emojis }) => {
             key={emoji}
             type="button"
             onClick={() => void handleEmojiClick(emoji)}
-            className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-100 dark:border-amber-900/60 shadow-sm hover:scale-125 transition-transform cursor-pointer"
+            className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-100 dark:border-amber-900/60 shadow-sm hover:scale-125 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             title={`${t.emojiTooltipPrefix}: ${formatEmojiCodePoints(emoji)}`}
             aria-label={`${emoji} (${formatEmojiCodePoints(emoji)})`}
           >

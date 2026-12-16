@@ -327,5 +327,5 @@ export function buildConsolidatedPdfContent({
     main.append(createImageSection(img, startIndex + idx + 1, totalCount, language));
   });
 
-  container.append(main, createFooterBlock(generatedLine));
+  container.append(main, createFooterBlock(t.exportEndOfDocument, dateLabel));
 }

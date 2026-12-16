@@ -60,7 +60,7 @@ Model ID checked against Google's published model list on 6 December 2026. Free-
 - **Canceling a wait:** Clicking **Stop** cancels the countdown immediately and returns remaining queued images to `idle` without retrying.
 - **When the batch stops instead:** A daily limit (`PerDay` violation), a retry delay longer than `65 s`, or a sixth rate-limit hit in the same batch stops the batch immediately, resets remaining queued images to `idle`, and displays the inline problem banner with the retry time when Google reports one. Single-image extraction never auto-waits and reports a `429` immediately.
 - **Visibility:** Every image card, result modal, and exported document displays the exact model ID (`gemini-3.5-flash-lite` for live OCR or `demo (sample data, no API call)` in demo mode).
-- **Worked example (10-image batch):** Images 1–5 succeed on `gemini-3.5-flash-lite`. On image 6, Google returns HTTP `429` with a `30 s` retry delay. Instead of failing image 6, the batch returns image 6 to `queued`, displays `"Rate limit reached. Continuing in 31 s..."` (30 s plus 1 s margin) counting down each second, retries image 6 when the timer finishes, succeeds, and completes images 7–10 without dropping any item.
+- **Worked example (10-image batch):** Images 1-5 succeed on `gemini-3.5-flash-lite`. On image 6, Google returns HTTP `429` with a `30 s` retry delay. Instead of failing image 6, the batch returns image 6 to `queued`, displays `"Rate limit reached. Continuing in 31 s..."` (30 s plus 1 s margin) counting down each second, retries image 6 when the timer finishes, succeeds, and completes images 7-10 without dropping any item.
 - Retry delay parsing (`RetryInfo.retryDelay`) and daily limit detection (`QuotaFailure` violations) follow Google's documented error structure and have not been verified against live Google responses.
 
 ## Troubleshooting
@@ -79,7 +79,7 @@ When a blocking error occurs, an inline problem notice (`role="alert"`) appears 
 
 ## Architecture
 
-OmniScribe has no application backend. Images are kept in memory as `File` objects and object URLs (`URL.createObjectURL`) and read lazily only when extraction starts. Before each live request, the browser renders the image onto an off-screen HTML5 Canvas over a white background, scales dimensions above `2048px` down proportionally, and encodes it as JPEG (`0.92` quality). Images that cannot be decoded by the browser fail locally with `unreadable_image` instead of sending raw bytes.
+OmniScribe has no application backend. Images are kept in memory as `File` objects and object URLs (`URL.createObjectURL`) and read lazily only when extraction starts. Before each live request, the browser renders the image onto an off-screen HTML5 Canvas over a white background, scales dimensions above `2048 px` down proportionally, and encodes it as JPEG (`0.92` quality). Images that cannot be decoded by the browser fail locally with `unreadable_image` instead of sending raw bytes.
 
 Requests go directly from the browser over HTTPS to `https://generativelanguage.googleapis.com/v1beta` with the API key in the `x-goog-api-key` header:
 
@@ -95,8 +95,8 @@ Requests go directly from the browser over HTTPS to `https://generativelanguage.
 - **Wait-and-retry on short rate limits:** Pausing with an abortable countdown and retrying the same image recovers from free-tier per-minute bursts without silently losing queued images.
 - **Honest, clearly labeled demo mode:** Reviewers in regions or networks where Gemini API is unreachable (or without a key handy) can verify the workspace, editor, Unicode emoji inspector, RTL switching, and exporters offline. Demo mode draws ground-truth sample text into local canvas images and stamps `demo (sample data, no API call)` onto every card, modal, and export so sample data can never be mistaken for live OCR output.
 - **Bring-your-own-key static app:** Running without a backend removes server hosting and central credential handling; each user provides their own Gemini API key in `sessionStorage` by default. The trade-off is that same-origin scripts or browser extensions can read web storage, so multi-user deployments should place a backend proxy in front of Google's API.
-- **Image-based PDF export:** PDFs are rendered from off-screen DOM nodes via `html2canvas` and `jsPDF` (`0.92` JPEG pages) so mixed Latin, Cyrillic, Arabic RTL shaping, and color Unicode emojis match browser rendering without shipping heavy font-embedding or BiDi layout engines. Each text line is tagged as a breakable block and canvas size is capped at `16,000,000` pixels and `16,000px` height (intended to stay within typical backing-store limits; not verified on iOS).
-- **`2048px` image dimension cap:** Scaling images to at most `2048px` on the longer edge and re-encoding as `0.92` JPEG over a white background normalizes formats like BMP, GIF, and transparent PNGs for Gemini while bounding payload size and token cost. The `2048px` cap has not been benchmarked on dense text.
+- **Image-based PDF export:** PDFs are rendered from off-screen DOM nodes via `html2canvas` and `jsPDF` (`0.92` JPEG pages) so mixed Latin, Cyrillic, Arabic RTL shaping, and color Unicode emojis match browser rendering without shipping heavy font-embedding or BiDi layout engines. Each text line is tagged as a breakable block and canvas size is capped at `16,000,000` pixels and `16,000 px` height (intended to stay within typical backing-store limits; not verified on iOS).
+- **`2048 px` image dimension cap:** Scaling images to at most `2048 px` on the longer edge and re-encoding as `0.92` JPEG over a white background normalizes formats like BMP, GIF, and transparent PNGs for Gemini while bounding payload size and token cost. The `2048 px` cap has not been benchmarked on dense text.
 
 ## Project Structure
 
@@ -138,7 +138,7 @@ scripts/
 - Demo mode results are ground-truth sample data drawn into local images, not OCR output.
 - `RetryInfo` / `QuotaFailure` parsing for HTTP `429` and region-restriction detection follow Google's documented error structure and have not been verified against live Google error responses.
 - PDF output is rasterized via `html2canvas` (`0.92` JPEG), so text inside exported PDFs is not selectable or searchable.
-- PDF rendering caps canvas dimensions at `16,000,000` pixels and `16,000px` height to avoid browser canvas memory limits. Large batches automatically downscale or split into multiple PDF files; a single unbroken line taller than one A4 page will still split across pages.
+- PDF rendering caps canvas dimensions at `16,000,000` pixels and `16,000 px` height to avoid browser canvas memory limits. Large batches automatically downscale or split into multiple PDF files; a single unbroken line taller than one A4 page will still split across pages.
 - OCR accuracy depends on the model and image quality; no accuracy benchmark suite is included.
 - A `<meta>` CSP cannot enforce `frame-ancestors` on GitHub Pages, and `style-src` keeps `'unsafe-inline'` for `html2canvas` runtime style injection.
 - Browser support relies on standard Web APIs: `Canvas`, `FileReader`, `fetch`, `AbortController`, and `Intl.Segmenter` (with a fallback when `Intl.Segmenter` is unavailable).
@@ -170,6 +170,10 @@ Tests cover:
 - **Offline demo mode and UI states:** demo helpers (`fitFontSize`, zero `fetch` calls, `demoFailed`), paste/blur connection triggers and the exit-button blur guard in `ModelSelectorModal`, and inline `ProblemBanner`, `ConnectionStatus`, `BatchControls`, `BatchDropzone`, and `App` states.
 - **Storage and exports:** storage `v9` migrations (`v8`/`v7`/`v6`), PDF page-break planning, model attribution across TXT, Markdown, JSON, and PDF, and Unicode filename slugs.
 - **Validation, text analysis, and i18n:** grapheme/emoji/keycap counting, MIME/decode validation, and i18n parity and problem-text coverage.
+
+## Development Disclosure
+
+OmniScribe was designed, tested, and reviewed by Adel Mohamed, using AI coding assistants extensively for implementation, refactoring, tests, and documentation. Every release is verified through TypeScript strict checking, ESLint, Prettier, Vitest unit/component tests, production Vite builds, GitHub Actions CI, and manual testing.
 
 ## License
 

@@ -9,7 +9,8 @@ interface ResultStatsBarProps {
   onSelectEdit: () => void;
 }
 
-const TAB_BASE = 'flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-all';
+const TAB_BASE =
+  'flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500';
 const TAB_ACTIVE = 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-sm';
 const TAB_INACTIVE = 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200';
 
@@ -48,7 +49,7 @@ export const ResultStatsBar: React.FC<ResultStatsBarProps> = ({
       </div>
 
       <span className="text-xs text-slate-400 font-mono">
-        {(processingTimeMs / 1000).toFixed(2)}s {t.latencyUnit}
+        {(processingTimeMs / 1000).toFixed(2)} {t.unitSeconds} {t.latencyUnit}
       </span>
     </div>
   );

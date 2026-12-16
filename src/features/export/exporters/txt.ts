@@ -49,7 +49,7 @@ export function generateMergedPlainText(
       const timeSec = ((img.stats?.processingTimeMs || 0) / 1000).toFixed(2);
       const modelPart = img.modelUsed ? ` | ${t.exportModelLabel}: ${img.modelUsed}` : '';
       const processedPart = t.exportProcessedInLabel.replace('{seconds}', timeSec);
-      output += `${t.exportFileDetailsLabel}: ${img.mimeType} | ${sizeKB} KB | ${processedPart}${modelPart}\n`;
+      output += `${t.exportFileDetailsLabel}: ${img.mimeType} | ${sizeKB} ${t.unitKb} | ${processedPart}${modelPart}\n`;
       if (config.includeStats && img.stats) {
         output += `${t.exportMetricsLabel}: ${formatLocalizedNumber(img.stats.wordCount, language)} ${t.wordsLabel} | ${formatLocalizedNumber(img.stats.charCount, language)} ${t.charsLabel} | ${formatLocalizedNumber(img.stats.emojiCount, language)} ${t.emojisLabel}\n`;
       }

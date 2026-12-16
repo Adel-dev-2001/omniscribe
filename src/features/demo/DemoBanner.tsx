@@ -20,7 +20,7 @@ export const DemoBanner: React.FC<DemoBannerProps> = ({ headingRef, onExitDemo }
         <div className="w-10 h-10 rounded-xl bg-indigo-600/15 dark:bg-indigo-500/20 border border-indigo-300/80 dark:border-indigo-700/60 flex items-center justify-center text-indigo-600 dark:text-indigo-300 flex-shrink-0">
           <FlaskConical className="w-5 h-5" />
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1 min-w-0">
           <h3
             ref={headingRef}
             tabIndex={-1}
@@ -37,7 +37,7 @@ export const DemoBanner: React.FC<DemoBannerProps> = ({ headingRef, onExitDemo }
       <Button
         variant="secondary"
         onClick={onExitDemo}
-        className="flex-shrink-0 gap-2 self-start sm:self-center"
+        className="flex-shrink-0 whitespace-nowrap gap-2 self-start sm:self-center"
       >
         <LogOut className="w-3.5 h-3.5" />
         <span>{t.demoExitButton}</span>
