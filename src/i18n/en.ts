@@ -86,6 +86,8 @@ export const en: TranslationDictionary = {
   emojisLabel: 'Emojis',
   rawTextTab: 'Extracted Text',
   editTextTab: 'Edit Text',
+  textViewModeLabel: 'Text view mode',
+  editTextLabel: 'Edit extracted text',
   saveChangesBtn: 'Save Changes',
   cancelBtn: 'Cancel',
   emojisStreamTitle: 'Extracted Emojis',
@@ -97,6 +99,7 @@ export const en: TranslationDictionary = {
   latencyUnit: 'elapsed',
   editPlaceholder: 'Edit extracted text here...',
   processedByFooter: 'Processed with Google Gemini API',
+  processedByDemoFooter: 'Offline demo sample (no API call)',
 
   exportModalTitle: 'Export Results',
   defaultDocumentTitle: 'OmniScribe Extraction Report',

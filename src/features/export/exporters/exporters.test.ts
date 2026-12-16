@@ -143,4 +143,61 @@ describe('Consolidated document exporters', () => {
     expect(parsed.items).toHaveLength(1);
     expect(parsed.items[0].truncated).toBe(true);
   });
+
+  it('omits JSON metadata fields when includeMetadata is false', () => {
+    const parsed = JSON.parse(
+      generateMergedJSON([makeImage()], { ...BASE_CONFIG, includeMetadata: false })
+    );
+    expect(parsed.items[0].fileSize).toBeUndefined();
+    expect(parsed.items[0].mimeType).toBeUndefined();
+    expect(parsed.items[0].modelUsed).toBeUndefined();
+    expect(parsed.metadata.aggregateStats).toBeDefined();
+    expect(parsed.items[0].metrics).toBeDefined();
+  });
+
+  it('omits JSON aggregateStats and item metrics when includeStats is false', () => {
+    const parsed = JSON.parse(
+      generateMergedJSON([makeImage()], { ...BASE_CONFIG, includeStats: false })
+    );
+    expect(parsed.metadata.aggregateStats).toBeUndefined();
+    expect(parsed.items[0].metrics).toBeUndefined();
+    expect(parsed.items[0].modelUsed).toBe('gemini-3.5-flash-lite');
+  });
+
+  it('omits PDF per-image metadata bar when includeMetadata is false', () => {
+    const container = document.createElement('div');
+    buildConsolidatedPdfContent({
+      container,
+      subset: [makeImage()],
+      totalCount: 1,
+      startIndex: 0,
+      config: { ...BASE_CONFIG, includeMetadata: false },
+      dateLabel: 'Dec 16, 2026',
+      includeSummary: true,
+      language: 'en'
+    });
+    expect(container.textContent).not.toContain('2.0 KB');
+    expect(container.textContent).not.toContain('gemini-3.5-flash-lite');
+    expect(container.textContent).toContain('scan.png');
+  });
+
+  it('computes split PDF summary stats from the full summaryImages batch', () => {
+    const first = makeImage({ id: '1', name: 'one.png', extractedText: 'alpha beta' });
+    const second = makeImage({ id: '2', name: 'two.png', extractedText: 'gamma delta epsilon' });
+    const container = document.createElement('div');
+    buildConsolidatedPdfContent({
+      container,
+      subset: [first],
+      summaryImages: [first, second],
+      totalCount: 2,
+      startIndex: 0,
+      config: BASE_CONFIG,
+      dateLabel: 'Dec 16, 2026',
+      includeSummary: true,
+      language: 'en'
+    });
+    expect(container.textContent).toContain('2Documents');
+    expect(container.textContent).toContain('5Words');
+    expect(container.textContent).not.toContain('two.png');
+  });
 });

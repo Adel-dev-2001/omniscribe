@@ -19,6 +19,7 @@ export interface SinglePdfContentOptions {
 export interface ConsolidatedPdfContentOptions {
   container: HTMLElement;
   subset: ProcessedImage[];
+  summaryImages?: readonly ProcessedImage[];
   totalCount: number;
   startIndex: number;
   config: ExportConfig;
@@ -118,12 +119,12 @@ function createFooterBlock(leftText: string, rightText?: string): HTMLDivElement
 }
 
 function createSummaryGrid(
-  subset: ProcessedImage[],
+  images: readonly ProcessedImage[],
   totalCount: number,
   language: SupportedLanguage
 ): HTMLDivElement {
   const t = translations[language];
-  const { totalChars, totalWords, totalEmojis } = computeAggregateStats(subset);
+  const { totalChars, totalWords, totalEmojis } = computeAggregateStats(images);
 
   const grid = createStyledEl(
     'div',
@@ -161,12 +162,21 @@ function createSummaryGrid(
   return grid;
 }
 
-function createImageSection(
-  img: ProcessedImage,
-  itemIndex: number,
-  totalCount: number,
-  language: SupportedLanguage
-): HTMLDivElement {
+interface ImageSectionOptions {
+  img: ProcessedImage;
+  itemIndex: number;
+  totalCount: number;
+  includeMetadata: boolean;
+  language: SupportedLanguage;
+}
+
+function createImageSection({
+  img,
+  itemIndex,
+  totalCount,
+  includeMetadata,
+  language
+}: ImageSectionOptions): HTMLDivElement {
   const t = translations[language];
   const sizeKB = (img.size / 1024).toFixed(1);
   const timeSec = ((img.stats?.processingTimeMs || 0) / 1000).toFixed(2);
@@ -199,14 +209,16 @@ function createImageSection(
   );
 
   const localizedIndex = `[${formatLocalizedNumber(itemIndex, language)}/${formatLocalizedNumber(totalCount, language)}]`;
-  header.append(
-    createStyledEl('span', {}, `${localizedIndex} ${img.name}`),
-    createStyledEl(
-      'span',
-      { fontWeight: '400', color: '#64748b', fontSize: '11px' },
-      `${sizeKB} ${t.unitKb} | ${timeSec} ${t.unitSeconds} | ${formatLocalizedNumber(img.stats?.wordCount || 0, language)} ${t.wordsLabel} | ${formatLocalizedNumber(img.stats?.emojiCount || 0, language)} ${t.emojisLabel}${modelPart}`
-    )
-  );
+  header.append(createStyledEl('span', {}, `${localizedIndex} ${img.name}`));
+  if (includeMetadata) {
+    header.append(
+      createStyledEl(
+        'span',
+        { fontWeight: '400', color: '#64748b', fontSize: '11px' },
+        `${sizeKB} ${t.unitKb} | ${timeSec} ${t.unitSeconds} | ${formatLocalizedNumber(img.stats?.wordCount || 0, language)} ${t.wordsLabel} | ${formatLocalizedNumber(img.stats?.emojiCount || 0, language)} ${t.emojisLabel}${modelPart}`
+      )
+    );
+  }
 
   const body = createStyledEl('div', { padding: '16px 18px' });
   appendTextLineBlocks(body, img.extractedText || t.exportNoTextPlaceholder, {
@@ -278,6 +290,7 @@ export function buildSinglePdfContent({
 export function buildConsolidatedPdfContent({
   container,
   subset,
+  summaryImages,
   totalCount,
   startIndex,
   config,
@@ -320,11 +333,19 @@ export function buildConsolidatedPdfContent({
   main.append(headerBlock);
 
   if (includeSummary && config.includeStats) {
-    main.append(createSummaryGrid(subset, totalCount, language));
+    main.append(createSummaryGrid(summaryImages ?? subset, totalCount, language));
   }
 
   subset.forEach((img, idx) => {
-    main.append(createImageSection(img, startIndex + idx + 1, totalCount, language));
+    main.append(
+      createImageSection({
+        img,
+        itemIndex: startIndex + idx + 1,
+        totalCount,
+        includeMetadata: config.includeMetadata,
+        language
+      })
+    );
   });
 
   container.append(main, createFooterBlock(t.exportEndOfDocument, dateLabel));

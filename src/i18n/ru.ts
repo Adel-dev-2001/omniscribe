@@ -87,6 +87,8 @@ export const ru: TranslationDictionary = {
   emojisLabel: 'Эмодзи',
   rawTextTab: 'Извлеченный текст',
   editTextTab: 'Редактировать',
+  textViewModeLabel: 'Режим просмотра текста',
+  editTextLabel: 'Редактировать извлеченный текст',
   saveChangesBtn: 'Сохранить правки',
   cancelBtn: 'Отмена',
   emojisStreamTitle: 'Извлеченные эмодзи',
@@ -98,6 +100,7 @@ export const ru: TranslationDictionary = {
   latencyUnit: 'время',
   editPlaceholder: 'Отредактируйте извлеченный текст здесь...',
   processedByFooter: 'Обработано через Google Gemini API',
+  processedByDemoFooter: 'Офлайн-образец демо-режима (без запроса к API)',
 
   exportModalTitle: 'Экспорт результатов',
   defaultDocumentTitle: 'Отчет распознавания OmniScribe',

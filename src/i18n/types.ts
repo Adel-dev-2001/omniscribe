@@ -77,6 +77,8 @@ export interface TranslationDictionary {
   emojisLabel: string;
   rawTextTab: string;
   editTextTab: string;
+  textViewModeLabel: string;
+  editTextLabel: string;
   saveChangesBtn: string;
   cancelBtn: string;
   emojisStreamTitle: string;
@@ -88,6 +90,7 @@ export interface TranslationDictionary {
   latencyUnit: string;
   editPlaceholder: string;
   processedByFooter: string;
+  processedByDemoFooter: string;
 
   exportModalTitle: string;
   defaultDocumentTitle: string;

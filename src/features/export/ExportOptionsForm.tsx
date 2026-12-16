@@ -21,6 +21,7 @@ export const ExportOptionsForm: React.FC<ExportOptionsFormProps> = ({ config, on
           <input
             id="export-doc-title"
             type="text"
+            dir="auto"
             value={config.documentTitle}
             onChange={(e) => onChange({ documentTitle: e.target.value })}
             className={FIELD_INPUT_CLASS}
@@ -34,6 +35,7 @@ export const ExportOptionsForm: React.FC<ExportOptionsFormProps> = ({ config, on
           <input
             id="export-author-name"
             type="text"
+            dir="auto"
             value={config.authorName}
             onChange={(e) => onChange({ authorName: e.target.value })}
             placeholder={t.authorNamePlaceholder}

@@ -85,6 +85,8 @@ export const ar: TranslationDictionary = {
   emojisLabel: 'الإيموجي',
   rawTextTab: 'النص المستخرج',
   editTextTab: 'تعديل النص',
+  textViewModeLabel: 'وضع عرض النص',
+  editTextLabel: 'تعديل النص المستخرج',
   saveChangesBtn: 'حفظ التعديلات',
   cancelBtn: 'إلغاء',
   emojisStreamTitle: 'الإيموجي المستخرجة',
@@ -96,6 +98,7 @@ export const ar: TranslationDictionary = {
   latencyUnit: 'المدة',
   editPlaceholder: 'عدّل النص المستخرج هنا...',
   processedByFooter: 'معالج عبر Google Gemini API',
+  processedByDemoFooter: 'عيّنة عرض تجريبي محلي (بدون اتصال بالـ API)',
 
   exportModalTitle: 'تصدير النتائج',
   defaultDocumentTitle: 'تقرير استخراج OmniScribe',

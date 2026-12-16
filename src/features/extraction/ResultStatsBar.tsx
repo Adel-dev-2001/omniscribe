@@ -26,6 +26,7 @@ export const ResultStatsBar: React.FC<ResultStatsBarProps> = ({
     <div className="flex items-center justify-between">
       <div
         role="group"
+        aria-label={t.textViewModeLabel}
         className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl text-xs"
       >
         <button

@@ -13,17 +13,17 @@ export function generateMergedJSON(images: ProcessedImage[], config: ExportConfi
       generatedAt: new Date().toISOString(),
       generator: `OmniScribe v${APP_VERSION}`,
       totalCount: exportable.length,
-      aggregateStats: computeAggregateStats(exportable)
+      ...(config.includeStats ? { aggregateStats: computeAggregateStats(exportable) } : {})
     },
     items: exportable.map((img, idx) => ({
       index: idx + 1,
       fileName: img.name,
-      fileSize: img.size,
-      mimeType: img.mimeType,
-      modelUsed: img.modelUsed,
+      ...(config.includeMetadata
+        ? { fileSize: img.size, mimeType: img.mimeType, modelUsed: img.modelUsed }
+        : {}),
       truncated: Boolean(img.truncated),
       processingTimeMs: img.stats?.processingTimeMs,
-      metrics: img.stats,
+      ...(config.includeStats ? { metrics: img.stats } : {}),
       extractedContent: img.extractedText
     }))
   };

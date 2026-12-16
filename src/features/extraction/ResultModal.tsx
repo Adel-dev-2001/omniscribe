@@ -4,6 +4,7 @@ import type { ProcessedImage } from '../../types';
 import { useTranslation } from '../../i18n/LanguageContext';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import { analyzeExtractedText, extractEmojiGraphemes } from '../../lib/textAnalysis';
+import { DEMO_MODEL_ID } from '../demo/demoExtractor';
 import { exportSingleImageAsTxt } from '../export/exporters/txt';
 import { exportSingleImageAsPdf } from '../export/exporters/pdf';
 import { Modal, ModalFooter } from '../../components/ui/Modal';
@@ -55,6 +56,7 @@ const ResultTextPanel: React.FC<ResultTextPanelProps> = ({
         <div className="space-y-3">
           <textarea
             dir="auto"
+            aria-label={t.editTextLabel}
             value={editedText}
             onChange={(e) => onEditedTextChange(e.target.value)}
             rows={10}
@@ -137,6 +139,7 @@ const ResultModalContent: React.FC<ResultModalContentProps> = ({
 
   const liveStats = analyzeExtractedText(currentDisplayText, image.stats?.processingTimeMs || 0);
   const statsSubtitle = `${formatNumber(liveStats.wordCount)} ${t.wordsLabel} / ${formatNumber(liveStats.charCount)} ${t.charsLabel} / ${formatNumber(liveStats.emojiCount)} ${t.emojisLabel}`;
+  const isDemoResult = image.modelUsed === DEMO_MODEL_ID;
 
   return (
     <Modal
@@ -207,9 +210,10 @@ const ResultModalContent: React.FC<ResultModalContentProps> = ({
           </span>
         ) : (
           <span className="flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-sky-500" />
-            {t.processedByFooter}
-            {image.modelUsed ? ` / ${image.modelUsed}` : ''}
+            <Sparkles className="w-3.5 h-3.5 text-sky-500 flex-shrink-0" />
+            {isDemoResult
+              ? t.processedByDemoFooter
+              : `${t.processedByFooter}${image.modelUsed ? ` / ${image.modelUsed}` : ''}`}
           </span>
         )}
         <Button

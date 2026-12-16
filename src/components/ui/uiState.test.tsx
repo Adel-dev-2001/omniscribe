@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { GeminiError } from '../../api/gemini/errors';
 import { GEMINI_MODEL_NAME } from '../../api/gemini/model';
+import { DEMO_MODEL_ID } from '../../features/demo/demoExtractor';
 import type { ProcessedImage } from '../../types';
 import { LanguageProvider } from '../../i18n/LanguageContext';
 import { translations } from '../../i18n';
 import { BatchControls } from '../../features/extraction/BatchControls';
+import { ResultModal } from '../../features/extraction/ResultModal';
 import { ConnectionStatus } from '../../features/settings/ConnectionStatus';
 import { ProblemBanner } from './ProblemBanner';
 
@@ -186,5 +188,65 @@ describe('BatchControls status notices', () => {
 
     const status = screen.getByRole('status');
     expect(status.textContent).toContain('12');
+  });
+});
+
+describe('ResultModal accessibility and footer attribution', () => {
+  it('labels the edit-mode textarea and the text view mode group', () => {
+    render(
+      <LanguageProvider language="en">
+        <ResultModal
+          image={{ ...SAMPLE_IMAGE, status: 'completed', extractedText: 'Hello world' }}
+          onClose={vi.fn()}
+        />
+      </LanguageProvider>
+    );
+
+    expect(screen.getByRole('group', { name: translations.en.textViewModeLabel })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: translations.en.editTextTab }));
+    const textarea = screen.getByLabelText(translations.en.editTextLabel);
+    expect(textarea.tagName).toBe('TEXTAREA');
+  });
+
+  it.each(['en', 'ru', 'ar'] as const)(
+    'shows only the localized offline demo footer in %s for demo samples',
+    (lang) => {
+      render(
+        <LanguageProvider language={lang}>
+          <ResultModal
+            image={{
+              ...SAMPLE_IMAGE,
+              status: 'completed',
+              extractedText: 'Sample',
+              modelUsed: DEMO_MODEL_ID
+            }}
+            onClose={vi.fn()}
+          />
+        </LanguageProvider>
+      );
+
+      expect(screen.getByText(translations[lang].processedByDemoFooter)).toBeTruthy();
+      expect(screen.queryByText(new RegExp(translations[lang].processedByFooter))).toBeNull();
+    }
+  );
+
+  it('shows the Gemini footer and model ID for live extraction results', () => {
+    render(
+      <LanguageProvider language="en">
+        <ResultModal
+          image={{
+            ...SAMPLE_IMAGE,
+            status: 'completed',
+            extractedText: 'Live',
+            modelUsed: 'gemini-3.5-flash-lite'
+          }}
+          onClose={vi.fn()}
+        />
+      </LanguageProvider>
+    );
+
+    expect(
+      screen.getByText(`${translations.en.processedByFooter} / gemini-3.5-flash-lite`)
+    ).toBeTruthy();
   });
 });

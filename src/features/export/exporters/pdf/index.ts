@@ -52,6 +52,7 @@ export async function exportConsolidatedPdf(
   buildConsolidatedPdfContent({
     container,
     subset: exportable,
+    summaryImages: exportable,
     totalCount: exportable.length,
     startIndex: 0,
     config,
@@ -77,6 +78,7 @@ export async function exportConsolidatedPdf(
       buildConsolidatedPdfContent({
         container,
         subset: exportable.slice(offset, offset + chunkSize),
+        summaryImages: exportable,
         totalCount: exportable.length,
         startIndex: offset,
         config,
