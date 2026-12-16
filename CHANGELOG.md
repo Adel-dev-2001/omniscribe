@@ -3,6 +3,25 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.6.1] - 2026-12-16
+
+### Added
+- `Development Disclosure` section in `README.md` and matching Russian section (`Сведения о разработке`) in `README.ru.md`.
+- Closing license section (`Лицензия`) in `README.ru.md` matching `README.md`.
+
+### Changed
+- Updated `index.html` JSON-LD `author.knowsLanguage` to `["ar", "en"]` (keeping `WebSite.inLanguage` as `["en", "ru", "ar"]`) and clarified the first FAQ answer in `index.html` and `src/i18n/en.ts`.
+- Standardized US English spelling (`Canceling`, `labeled`), angle-bracketed URLs, `Gemini 3.x` references, unit spacing (`px` and `s`), and plain hyphen ranges across `README.md`, `CHANGELOG.md`, `SECURITY.md`, and `src/i18n/en.ts`.
+- Split the `Testing` summary paragraph in `README.md` into five concise bullet points.
+- Refined Arabic wording for `settingsSubtitle`, `f1Desc`, and `a2` in `src/i18n/ar.ts`.
+- Replaced hardcoded `KB` and `s` labels with localized `t.unitKb` and `t.unitSeconds` in `txt.ts`, `markdown.ts`, `ImageCard.tsx`, and `ResultStatsBar.tsx`.
+- Replaced the repeated `Generated with OmniScribe` footer line in consolidated PDF exports (`pdf/layout.ts`) with the localized end-of-document label and date, and replaced nested parentheses in the `ResultModal` footer with a ` / ` separator.
+- Adjusted `HeroSection` metric card heading styling so `Gemini 3.5 Flash-Lite` fits cleanly on one line on desktop viewports while preserving mobile layout.
+- Added responsive and accessibility refinements: `whitespace-nowrap`, `min-w-0`, and `flex-shrink-0` guards across `Header`, `BatchControls`, `DemoBanner`, `ImageCard`, `ResultStatsBar`, `ApiKeyField`, and `EmojiPanel`; `max-w-[calc(100vw-2rem)]` on clipboard toast notices in `App.tsx`; vertical scroll constraints (`max-h-[90vh]`) on `ExportModal`; `aria-pressed` on the theme toggle; and `focus-visible` rings on interactive controls outside `Button` (`Header`, `EmojiPanel`, `ResultStatsBar`, `ImageCard`, `FormatPicker`, `FaqSection`).
+
+### Removed
+- Leftover internal `REVIEW_REPORT*.md` entries from `.gitignore`.
+
 ## [2.6.0] - 2026-12-06
 
 ### Added

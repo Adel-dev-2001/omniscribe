@@ -1,7 +1,7 @@
 {
   "name": "omniscribe",
   "private": true,
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "Browser-based OCR and Unicode emoji extractor using the Google Gemini API.",
   "license": "MIT",
   "author": "Adel Mohamed",
