@@ -21,6 +21,7 @@ export const Footer: React.FC = () => {
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
+            referrerPolicy="no-referrer"
             className="text-slate-700 dark:text-slate-200 font-semibold hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
           >
             {APP_AUTHOR}

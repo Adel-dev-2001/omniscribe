@@ -66,7 +66,7 @@ export const ApiKeyField: React.FC<ApiKeyFieldProps> = ({
           title={t.clearKeyBtn}
           aria-label={t.clearKeyBtn}
         >
-          <Trash2 className="w-3.5 h-3.5 text-rose-500" />
+          <Trash2 aria-hidden="true" className="w-3.5 h-3.5 text-rose-500" />
           <span>{t.clearKeyBtn}</span>
         </Button>
       </div>

@@ -26,17 +26,17 @@ export const ResultActions: React.FC<ResultActionsProps> = ({
       <Button variant="soft" size="sm" onClick={onCopy}>
         {copyStatus === 'copied' ? (
           <>
-            <Check className="w-3.5 h-3.5 text-emerald-500" />
+            <Check aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500" />
             <span className="text-emerald-600 dark:text-emerald-400">{t.copiedBtn}</span>
           </>
         ) : copyStatus === 'failed' ? (
           <>
-            <AlertCircle className="w-3.5 h-3.5 text-rose-500" />
+            <AlertCircle aria-hidden="true" className="w-3.5 h-3.5 text-rose-500" />
             <span className="text-rose-600 dark:text-rose-400">{t.copyFailedBtn}</span>
           </>
         ) : (
           <>
-            <Copy className="w-3.5 h-3.5" />
+            <Copy aria-hidden="true" className="w-3.5 h-3.5" />
             <span>{t.copyTextBtn}</span>
           </>
         )}
@@ -50,7 +50,7 @@ export const ResultActions: React.FC<ResultActionsProps> = ({
         title={t.downloadTxtTitle}
         aria-label={t.downloadTxtTitle}
       >
-        <Download className="w-3.5 h-3.5 text-sky-500" />
+        <Download aria-hidden="true" className="w-3.5 h-3.5 text-sky-500" />
         <span>TXT</span>
       </Button>
 
@@ -64,9 +64,9 @@ export const ResultActions: React.FC<ResultActionsProps> = ({
         aria-label={t.downloadPdfTitle}
       >
         {isExportingPdf ? (
-          <Loader2 className="w-3.5 h-3.5 text-indigo-500 animate-spin" />
+          <Loader2 aria-hidden="true" className="w-3.5 h-3.5 text-indigo-500 animate-spin" />
         ) : (
-          <Download className="w-3.5 h-3.5 text-indigo-500" />
+          <Download aria-hidden="true" className="w-3.5 h-3.5 text-indigo-500" />
         )}
         <span>{isExportingPdf ? t.exportGeneratingPdfShort : 'PDF'}</span>
       </Button>

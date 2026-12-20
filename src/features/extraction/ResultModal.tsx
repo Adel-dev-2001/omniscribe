@@ -68,7 +68,7 @@ const ResultTextPanel: React.FC<ResultTextPanelProps> = ({
               {t.cancelBtn}
             </Button>
             <Button variant="primary" size="sm" onClick={onSaveEdit} className="shadow-sm">
-              <Save className="w-3.5 h-3.5" />
+              <Save aria-hidden="true" className="w-3.5 h-3.5" />
               <span>{t.saveChangesBtn}</span>
             </Button>
           </div>
@@ -210,7 +210,7 @@ const ResultModalContent: React.FC<ResultModalContentProps> = ({
           </span>
         ) : (
           <span className="flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-sky-500 flex-shrink-0" />
+            <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-sky-500 flex-shrink-0" />
             {isDemoResult
               ? t.processedByDemoFooter
               : `${t.processedByFooter}${image.modelUsed ? ` / ${image.modelUsed}` : ''}`}

@@ -71,25 +71,25 @@ const ImageCardThumbnail: React.FC<ImageCardThumbnailProps> = ({
       <div className="absolute top-2 right-2">
         {isProcessing && (
           <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-600/90 backdrop-blur-md text-[10px] font-semibold text-white animate-pulse">
-            <Loader2 className="w-3 h-3 animate-spin" />
+            <Loader2 aria-hidden="true" className="w-3 h-3 animate-spin" />
             {t.statusProcessing}
           </span>
         )}
         {image.status === 'completed' && (
           <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-600/90 backdrop-blur-md text-[10px] font-semibold text-white">
-            <Check className="w-3 h-3" />
+            <Check aria-hidden="true" className="w-3 h-3" />
             {t.statusCompleted}
           </span>
         )}
         {image.status === 'warning' && (
           <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-600/90 backdrop-blur-md text-[10px] font-semibold text-white">
-            <AlertTriangle className="w-3 h-3" />
+            <AlertTriangle aria-hidden="true" className="w-3 h-3" />
             {t.statusWarning}
           </span>
         )}
         {image.status === 'error' && (
           <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600/90 backdrop-blur-md text-[10px] font-semibold text-white">
-            <AlertTriangle className="w-3 h-3" />
+            <AlertTriangle aria-hidden="true" className="w-3 h-3" />
             {t.statusError}
           </span>
         )}
@@ -107,7 +107,7 @@ const ImageCardThumbnail: React.FC<ImageCardThumbnailProps> = ({
           onClick={() => onViewResult(image)}
           className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400 transition-opacity flex items-center justify-center text-white gap-1.5 text-xs font-semibold backdrop-blur-[2px]"
         >
-          <Maximize2 className="w-4 h-4" />
+          <Maximize2 aria-hidden="true" className="w-4 h-4" />
           <span>{t.viewResultBtn}</span>
         </button>
       )}
@@ -159,12 +159,12 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       <div className="p-3.5 flex flex-col flex-1 justify-between gap-2.5">
         <div>
           <div className="flex items-start justify-between gap-2">
-            <h4
+            <h3
               className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate flex-1"
               title={image.name}
             >
               {image.name}
-            </h4>
+            </h3>
             <Button
               variant="icon"
               onClick={() => onRemoveImage(image.id)}
@@ -172,7 +172,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
               title={t.removeImageBtn}
               aria-label={t.removeImageBtn}
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
             </Button>
           </div>
           <p className="text-[11px] text-slate-400 dark:text-slate-500 font-mono truncate">
@@ -186,11 +186,11 @@ export const ImageCard: React.FC<ImageCardProps> = ({
           <div className="bg-slate-50 dark:bg-slate-950/70 rounded-xl p-2.5 border border-slate-100 dark:border-slate-800 text-[11px]">
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 pb-1.5 mb-1.5 border-b border-slate-200/60 dark:border-slate-800 font-medium">
               <span className="flex items-center gap-1 text-sky-600 dark:text-sky-400">
-                <Type className="w-3 h-3" />
+                <Type aria-hidden="true" className="w-3 h-3" />
                 {formatNumber(image.stats?.wordCount || 0)} {t.wordsLabel}
               </span>
               <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
-                <Smile className="w-3 h-3" />
+                <Smile aria-hidden="true" className="w-3 h-3" />
                 {formatNumber(image.stats?.emojiCount || 0)} {t.emojisLabel}
               </span>
             </div>
@@ -235,14 +235,14 @@ export const ImageCard: React.FC<ImageCardProps> = ({
               >
                 {isCopied ? (
                   <>
-                    <Check className="w-3 h-3 text-emerald-500" />
+                    <Check aria-hidden="true" className="w-3 h-3 text-emerald-500" />
                     <span className="text-emerald-600 dark:text-emerald-400">{t.copiedBtn}</span>
                   </>
                 ) : isCopyFailed ? (
                   <span className="text-rose-600 dark:text-rose-400">{t.copyFailedBtn}</span>
                 ) : (
                   <>
-                    <Copy className="w-3 h-3" />
+                    <Copy aria-hidden="true" className="w-3 h-3" />
                     <span>{t.copyTextBtn}</span>
                   </>
                 )}
@@ -254,7 +254,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
                 className="flex items-center gap-1 text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
               >
                 <span>{t.viewResultBtn}</span>
-                <ExternalLink className="w-3 h-3" />
+                <ExternalLink aria-hidden="true" className="w-3 h-3" />
               </button>
             </>
           ) : (
@@ -265,7 +265,10 @@ export const ImageCard: React.FC<ImageCardProps> = ({
               disabled={isProcessing || disableExtract}
               className="w-full rounded-lg hover:bg-sky-600 hover:text-white dark:hover:bg-sky-600"
             >
-              <RefreshCw className={`w-3 h-3 ${isProcessing ? 'animate-spin' : ''}`} />
+              <RefreshCw
+                aria-hidden="true"
+                className={`w-3 h-3 ${isProcessing ? 'animate-spin' : ''}`}
+              />
               <span>{t.extractSingleBtn}</span>
             </Button>
           )}

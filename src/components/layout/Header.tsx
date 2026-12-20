@@ -87,11 +87,14 @@ export const Header: React.FC<HeaderProps> = ({
                 <>
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
                   <span className="hidden sm:inline font-mono font-bold">{GEMINI_MODEL_NAME}</span>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                  <CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500" />
                 </>
               ) : (
                 <>
-                  <KeyRound className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 flex-shrink-0" />
+                  <KeyRound
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 flex-shrink-0"
+                  />
                   <span className="hidden sm:inline">{t.setApiKeyBtn}</span>
                 </>
               )}
@@ -133,9 +136,9 @@ export const Header: React.FC<HeaderProps> = ({
               className="border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
             >
               {settings.darkMode ? (
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Sun aria-hidden="true" className="w-4 h-4 text-amber-400" />
               ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
+                <Moon aria-hidden="true" className="w-4 h-4 text-slate-600" />
               )}
             </Button>
           </div>

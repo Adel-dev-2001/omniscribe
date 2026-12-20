@@ -210,7 +210,10 @@ const AppLayout: React.FC<AppLayoutProps> = ({
           role="status"
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-sky-600/95 text-white text-xs font-bold shadow-xl backdrop-blur-md flex items-center gap-2 border border-white/10 animate-fade-in"
         >
-          <ClipboardPaste className="w-4 h-4 text-sky-400 dark:text-white flex-shrink-0" />
+          <ClipboardPaste
+            aria-hidden="true"
+            className="w-4 h-4 text-sky-400 dark:text-white flex-shrink-0"
+          />
           <span>{t.pasteSuccess}</span>
         </div>
       )}
@@ -220,7 +223,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
           role="alert"
           className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] px-4 py-2.5 rounded-2xl bg-amber-600/95 text-white text-xs font-bold shadow-xl backdrop-blur-md flex items-center gap-2 border border-white/10 animate-fade-in"
         >
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" />
+          <AlertTriangle aria-hidden="true" className="w-4 h-4 flex-shrink-0" />
           <span>{batch.pasteWarning}</span>
         </div>
       )}

@@ -76,7 +76,7 @@ export const FormatPicker: React.FC<FormatPickerProps> = ({ value, onChange }) =
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Icon className={`w-4 h-4 ${fmt.iconClass}`} />
+                <Icon aria-hidden="true" className={`w-4 h-4 ${fmt.iconClass}`} />
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                   {t[fmt.titleKey]}
                 </span>

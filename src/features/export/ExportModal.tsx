@@ -84,10 +84,12 @@ const ExportModalContent: React.FC<ExportModalContentProps> = ({ images, onClose
       className="max-h-[90vh]"
     >
       <ModalHeader
-        icon={<Layers className="w-5 h-5" />}
+        icon={<Layers aria-hidden="true" className="w-5 h-5" />}
         iconClassName="bg-sky-100 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400"
         title={t.exportModalTitle}
-        subtitle={`${formatNumber(exportableImages.length)} ${t.readyForMergeDesc}`}
+        subtitle={`${formatNumber(exportableImages.length)} ${
+          exportableImages.length === 1 ? t.readyForMergeDescOne : t.readyForMergeDesc
+        }`}
         closeLabel={t.closeBtn}
         onClose={onClose}
       />
@@ -115,12 +117,15 @@ const ExportModalContent: React.FC<ExportModalContentProps> = ({ images, onClose
             </span>
           ) : downloadSuccess ? (
             <span className="flex items-center gap-1 text-emerald-600 font-semibold animate-fade-in">
-              <CheckCircle2 className="w-4 h-4" />
+              <CheckCircle2 aria-hidden="true" className="w-4 h-4" />
               {t.exportSuccess}
             </span>
           ) : (
             <span>
-              {t.readyToConsolidateDesc.replace('{count}', formatNumber(exportableImages.length))}
+              {(exportableImages.length === 1
+                ? t.readyToConsolidateDescOne
+                : t.readyToConsolidateDesc
+              ).replace('{count}', formatNumber(exportableImages.length))}
             </span>
           )}
         </div>
@@ -136,9 +141,9 @@ const ExportModalContent: React.FC<ExportModalContentProps> = ({ images, onClose
             className="gap-2 px-5"
           >
             {isExporting ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin" />
             ) : (
-              <Download className="w-4 h-4" />
+              <Download aria-hidden="true" className="w-4 h-4" />
             )}
             <span>{isExporting ? t.generatingLabel : t.downloadBtn}</span>
           </Button>

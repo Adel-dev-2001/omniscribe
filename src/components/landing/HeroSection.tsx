@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLaunchWorkspace }) =
             className="gap-2 hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>{t.heroCtaUpload}</span>
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            <ArrowRight aria-hidden="true" className="w-4 h-4 rtl:rotate-180" />
           </Button>
         </div>
 
@@ -92,7 +92,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLaunchWorkspace }) =
                   <div
                     className={`w-8 h-8 rounded-xl ${item.iconClass} flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-300 shadow-sm`}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon aria-hidden="true" className="w-4 h-4" />
                   </div>
                   <div
                     className={`text-base md:text-[15px] font-black ltr:tracking-tight lg:whitespace-nowrap leading-snug text-slate-900 dark:text-white ${item.hoverText} transition-colors`}

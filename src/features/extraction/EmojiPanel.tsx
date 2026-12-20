@@ -34,7 +34,7 @@ export const EmojiPanel: React.FC<EmojiPanelProps> = ({ emojis }) => {
     <div className="p-3.5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50">
       <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-bold text-amber-800 dark:text-amber-300 mb-2">
         <div className="flex items-center gap-1.5">
-          <Smile className="w-4 h-4" />
+          <Smile aria-hidden="true" className="w-4 h-4" />
           <span>
             {t.emojisStreamTitle} ({formatNumber(emojis.length)} {t.uniqueLabel})
           </span>
@@ -45,9 +45,9 @@ export const EmojiPanel: React.FC<EmojiPanelProps> = ({ emojis }) => {
             className="text-[11px] font-mono bg-white dark:bg-slate-900 px-2 py-0.5 rounded-md border border-amber-300 text-amber-900 dark:text-amber-200 animate-fade-in flex items-center gap-1"
           >
             {selectedEmojiInfo.failed ? (
-              <AlertCircle className="w-3 h-3 text-rose-500" />
+              <AlertCircle aria-hidden="true" className="w-3 h-3 text-rose-500" />
             ) : (
-              <Check className="w-3 h-3 text-emerald-500" />
+              <Check aria-hidden="true" className="w-3 h-3 text-emerald-500" />
             )}
             {selectedEmojiInfo.failed ? t.emojiCopyFailedShort : t.emojiCopiedShort}{' '}
             {selectedEmojiInfo.char} ({selectedEmojiInfo.codePoint})

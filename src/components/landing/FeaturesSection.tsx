@@ -67,7 +67,7 @@ export const FeaturesSection: React.FC = () => {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 mb-3 shadow-sm cursor-default">
-            <Sparkles className="w-3.5 h-3.5 text-sky-500" />
+            <Sparkles aria-hidden="true" className="w-3.5 h-3.5 text-sky-500" />
             {t.navFeatures}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white ltr:tracking-tight leading-tight">
@@ -90,7 +90,7 @@ export const FeaturesSection: React.FC = () => {
                   <div
                     className={`w-11 h-11 rounded-2xl bg-gradient-to-tr ${f.gradient} flex items-center justify-center text-white shadow-md shadow-slate-900/10`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon aria-hidden="true" className="w-5 h-5" />
                   </div>
 
                   <span
@@ -103,7 +103,10 @@ export const FeaturesSection: React.FC = () => {
 
                 <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors flex items-center justify-between">
                   <span>{f.title}</span>
-                  <ArrowUpRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-sky-500 group-hover:translate-x-0.5 rtl:rotate-[-90deg] rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-all opacity-0 group-hover:opacity-100" />
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-sky-500 group-hover:translate-x-0.5 rtl:rotate-[-90deg] rtl:group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-all opacity-0 group-hover:opacity-100"
+                  />
                 </h3>
 
                 <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">

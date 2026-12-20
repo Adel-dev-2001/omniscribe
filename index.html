@@ -64,9 +64,6 @@
             "@type": "Person",
             "name": "__APP_AUTHOR__",
             "url": "__AUTHOR_URL__",
-            "sameAs": [
-              "__AUTHOR_URL__"
-            ],
             "knowsLanguage": ["ar", "en"]
           },
           "featureList": [
@@ -95,7 +92,7 @@
         <header class="space-y-3">
           <h1 class="text-3xl font-bold">__APP_NAME__: Browser OCR and Unicode Extractor</h1>
           <p>__APP_DESCRIPTION__</p>
-          <p>JavaScript is required to use the interactive __APP_NAME__ workspace. Enable JavaScript in your browser to upload images, run Gemini OCR, edit extracted text, and export documents.</p>
+          <p>JavaScript is required to use the interactive __APP_NAME__ workspace. Enable JavaScript in your browser to select images, run Gemini OCR, edit extracted text, and export documents.</p>
         </header>
         <section class="space-y-2">
           <h2 class="text-xl font-semibold">Features</h2>
@@ -114,7 +111,7 @@
           </article>
           <article>
             <h3 class="font-semibold">How are my API key and images handled?</h3>
-            <p>There is no backend server. Your API key stays in sessionStorage by default (or localStorage if you opt in) and travels directly to Google in the x-goog-api-key HTTPS header along with your uploaded images.</p>
+            <p>There is no backend server. Your API key stays in sessionStorage by default (or localStorage if you opt in) and travels directly to Google in the x-goog-api-key HTTPS header along with the images you select.</p>
           </article>
           <article>
             <h3 class="font-semibold">Can I export all 20 images into one file?</h3>

@@ -108,7 +108,7 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
     <div className="flex items-center gap-2 flex-shrink-0">
       {actions}
       <Button variant="icon" onClick={onClose} aria-label={closeLabel} data-modal-action="close">
-        <X className="w-5 h-5" />
+        <X aria-hidden="true" className="w-5 h-5" />
       </Button>
     </div>
   </div>

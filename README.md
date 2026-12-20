@@ -11,7 +11,7 @@ OmniScribe is a static, browser-based OCR tool for extracting text and Unicode e
 OmniScribe is a client-only React + TypeScript OCR workspace that sends image batches directly from the browser to Google's Gemini REST API using a user-supplied key. It adds sequential batch orchestration with rate-limit wait-and-retry, structured problem notices, an offline demo mode, trilingual RTL/LTR UI (`en`, `ru`, `ar`), and TXT/Markdown/JSON/PDF export.
 
 - **Live demo:** <https://adel-dev-2001.github.io/omniscribe/>
-- **Try without an API key (Demo mode):** Open the live demo (or run locally), click **Try demo (no API key)** below the upload area, then click **Extract** to walk through the full workspace, text editor, Unicode emoji inspector, language switching, and TXT/Markdown/JSON/PDF exports with zero network requests.
+- **Try without an API key (Demo mode):** Open the live demo (or run locally), click **Try demo (no API key)** below the dropzone, then click **Extract** to walk through the full workspace, text editor, Unicode emoji inspector, language switching, and TXT/Markdown/JSON/PDF exports with zero network requests.
 - **Run locally:**
   ```bash
   npm ci
@@ -20,6 +20,33 @@ OmniScribe is a client-only React + TypeScript OCR workspace that sends image ba
   Then open `http://localhost:3000` and click **Try demo (no API key)**.
 
 As of 6 December 2026, Russia does not appear in Google's published list of supported regions for the Gemini API (<https://aistudio.google.com/docs/available-regions>). Check that page for the current list. In an unsupported region the app explains the problem, and demo mode lets you explore the interface and exports without an API key. Demo results are sample data, not OCR output.
+
+## Screenshots
+
+Live captures from OmniScribe using `gemini-3.5-flash-lite` (API key masked; metadata stripped).
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/workspace-ocr.png" alt="OmniScribe OCR workspace showing a completed multilingual extraction with Korean, Russian, and English text and six emojis" width="400" />
+      <br /><sub>OCR workspace after live extraction</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/settings-connection.png" alt="API Key and Model Settings modal displaying Connection OK for Gemini 3.5 Flash-Lite with the API key masked" width="400" />
+      <br /><sub>Connection check with masked API key</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/export-modal.png" alt="Export Results modal showing TXT, PDF, Markdown, and JSON format options for one ready item" width="400" />
+      <br /><sub>Export options modal</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/pdf-report.png" alt="Exported OmniScribe image-based PDF report preserving Korean, Russian, and English text with emojis" width="400" />
+      <br /><sub>Exported image-based PDF report (captured on v2.6.1)</sub>
+    </td>
+  </tr>
+</table>
 
 ## Quick Start
 
@@ -128,13 +155,13 @@ scripts/
 - **Demo mode:** Makes no network requests and stores nothing.
 - **Storage:** By default, the key is saved in `window.sessionStorage` (`omniscribe_api_key_v1`) and cleared when the tab closes. Enabling **Remember on this device** stores it in `window.localStorage`. Non-secret preferences are stored separately in `window.localStorage` (`omniscribe_settings_v9`). Any script or browser extension executing on the same origin can read web storage.
 - **External hosts:** Fonts are self-hosted via `@fontsource`; the production CSP restricts `connect-src` to `https://generativelanguage.googleapis.com` only.
-- **Data sent to Google:** Uploaded images are sent directly from your browser to Google's Gemini API for OCR. Review the [Google Gemini API Terms of Service](https://ai.google.dev/gemini-api/terms) before processing confidential documents.
+- **Data sent to Google:** Selected images are sent directly from your browser to Google's Gemini API for OCR. Review the [Google Gemini API Terms of Service](https://ai.google.dev/gemini-api/terms) before processing confidential documents.
 - See [SECURITY.md](SECURITY.md) for the full threat model, key restriction steps, CSP details, and vulnerability reporting.
 
 ## Limitations
 
 - Only one fixed model (`gemini-3.5-flash-lite`) is used, with no fallback model; retiring or replacing it requires updating `src/api/gemini/model.ts` and shipping a new release.
-- OCR runs on Google's Gemini API, so real uploaded images leave the device to reach Google over HTTPS, and regional/free-tier availability is governed by Google.
+- OCR runs on Google's Gemini API, so real selected images leave the device to reach Google over HTTPS, and regional/free-tier availability is governed by Google.
 - Demo mode results are ground-truth sample data drawn into local images, not OCR output.
 - `RetryInfo` / `QuotaFailure` parsing for HTTP `429` and region-restriction detection follow Google's documented error structure and have not been verified against live Google error responses.
 - PDF output is rasterized via `html2canvas` (`0.92` JPEG), so text inside exported PDFs is not selectable or searchable.

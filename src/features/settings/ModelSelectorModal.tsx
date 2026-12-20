@@ -83,7 +83,7 @@ const ModelSelectorModalContent: React.FC<ModelSelectorModalContentProps> = ({
       className="max-h-[90vh]"
     >
       <ModalHeader
-        icon={<Cpu className="w-5 h-5" />}
+        icon={<Cpu aria-hidden="true" className="w-5 h-5" />}
         iconClassName="bg-indigo-100 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400"
         title={t.settingsTitle}
         subtitle={t.settingsSubtitle}
@@ -109,7 +109,10 @@ const ModelSelectorModalContent: React.FC<ModelSelectorModalContentProps> = ({
             disabled={isChecking || !hasKeyText}
             className="gap-2 font-semibold shadow-sm"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin' : ''}`} />
+            <RefreshCw
+              aria-hidden="true"
+              className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin' : ''}`}
+            />
             <span>{isChecking ? t.checkingConnection : t.checkConnection}</span>
           </Button>
 

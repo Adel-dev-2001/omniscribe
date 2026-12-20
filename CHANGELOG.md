@@ -3,6 +3,26 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.6.2] - 2026-12-20
+
+### Added
+- Four cropped, metadata-free PNG screenshots under `docs/screenshots/` (`workspace-ocr.png`, `settings-connection.png`, `export-modal.png`, `pdf-report.png`) embedded in a centered table in `README.md` and `README.ru.md`.
+
+### Changed
+- Pinned all GitHub Actions in `.github/workflows/deploy.yml` to commit SHAs (keeping `@v4`/`@v3`/`@v5` tags in comments) and updated `.nvmrc` to Node `24` (keeping `engines.node` `>=22.12`).
+- Added singular count labels for `1` item/image in `BatchControls` and `ExportModal` across `en`, `ru`, and `ar`.
+- Clarified client-only wording (`select`/`process` instead of `upload`) across `index.html`, `README.md`, `README.ru.md`, and `src/i18n/{en,ru,ar}.ts`.
+- Updated `json.ts` and `pdf/layout.ts` exports to respect `includeMetadata` and `includeStats` options, and aggregated split PDF summary statistics across the full batch.
+- Updated `useDocumentMeta.ts` to keep `twitter:title` and `twitter:description` aligned on language changes.
+- Improved accessibility: added `aria-hidden="true"` to decorative `lucide-react` icons, fixed heading hierarchy (`h4` to `h3`) in `ProblemBanner` and `ImageCard`, added `aria-label` to the `ResultModal` edit textarea and `ResultStatsBar` mode group, added `dir="auto"` to `ExportOptionsForm` text inputs, and added `referrerPolicy="no-referrer"` to external links.
+- Added `<meta name="twitter:image:alt">` in `index.html`, removed redundant `author.sameAs`, and updated `problemNetworkFix` wording in `en`, `ru`, and `ar` to reference proxy or firewall rules.
+- Updated `ResultModal` footer in offline demo mode to show the localized demo label instead of "Processed with Google Gemini API".
+- Added `.env`, `.env.*`, `Thumbs.db` to `.gitignore` and removed the duplicate `coverage` entry.
+- Fixed spacing (`60 s`) in the `[2.4.1]` changelog entry.
+
+### Removed
+- Unused `currentModel` translation key from `src/i18n/{types,en,ru,ar}.ts`.
+
 ## [2.6.1] - 2026-12-16
 
 ### Added
@@ -133,7 +153,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [2.4.1]
 
 ### Changed
-- Replaced emoji counting with grapheme-based counting, raised request timeout to 60s, and added empty-text handling.
+- Replaced emoji counting with grapheme-based counting, raised request timeout to 60 s, and added empty-text handling.
 - Added 10 MB upload guard, modal focus traps, PDF block slicing, CSP/SEO assets, and TypeScript/hook cleanup.
 
 ## [2.3.0]

@@ -26,7 +26,7 @@ export const FaqSection: React.FC = () => {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-8">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 mb-2.5">
-            <HelpCircle className="w-3.5 h-3.5" />
+            <HelpCircle aria-hidden="true" className="w-3.5 h-3.5" />
             {t.navFaq}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white ltr:tracking-tight">
@@ -54,6 +54,7 @@ export const FaqSection: React.FC = () => {
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
+                    aria-hidden="true"
                     className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 flex-shrink-0 ${
                       isOpen ? 'rotate-180 text-sky-500' : ''
                     }`}

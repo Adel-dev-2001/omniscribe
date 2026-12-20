@@ -53,13 +53,13 @@ export const ProblemBanner: React.FC<ProblemBannerProps> = ({
     <div ref={bannerRef} role="alert" className="w-full animate-fade-in">
       <div className="p-4 rounded-2xl bg-amber-50/95 dark:bg-slate-950/95 border border-amber-300 dark:border-amber-500/40 flex items-start gap-3.5 text-slate-900 dark:text-slate-100 shadow-sm">
         <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 dark:border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5">
-          <AlertTriangle className="w-4 h-4" />
+          <AlertTriangle aria-hidden="true" className="w-4 h-4" />
         </div>
 
         <div className="flex-1 min-w-0 pe-1 space-y-1.5">
-          <h4 className="text-xs font-bold ltr:uppercase ltr:tracking-wider text-amber-800 dark:text-amber-400">
+          <h3 className="text-xs font-bold ltr:uppercase ltr:tracking-wider text-amber-800 dark:text-amber-400">
             {problem.title}
-          </h4>
+          </h3>
           <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
             {problem.cause}
           </p>
@@ -88,13 +88,13 @@ export const ProblemBanner: React.FC<ProblemBannerProps> = ({
           <div className="pt-1.5 flex items-center gap-2 flex-wrap">
             {showSettings && (
               <Button variant="amber" size="sm" onClick={onOpenSettings}>
-                <Settings className="w-3.5 h-3.5" />
+                <Settings aria-hidden="true" className="w-3.5 h-3.5" />
                 <span>{t.openSettings}</span>
               </Button>
             )}
             {showDemo && onTryDemo && (
               <Button variant="secondary" size="sm" onClick={onTryDemo}>
-                <Play className="w-3 h-3" />
+                <Play aria-hidden="true" className="w-3 h-3" />
                 <span>{demoButtonLabel || t.tryDemoNoKey}</span>
               </Button>
             )}
@@ -110,7 +110,7 @@ export const ProblemBanner: React.FC<ProblemBannerProps> = ({
           aria-label={t.dismiss}
           className="p-1 rounded-lg flex-shrink-0"
         >
-          <X className="w-4 h-4" />
+          <X aria-hidden="true" className="w-4 h-4" />
         </Button>
       </div>
     </div>

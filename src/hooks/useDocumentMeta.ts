@@ -27,5 +27,7 @@ export function useDocumentMeta(language: SupportedLanguage): void {
     setMetaContent('meta[property="og:title"]', t.metaTitle);
     setMetaContent('meta[property="og:description"]', t.metaDescription);
     setMetaContent('meta[property="og:locale"]', OG_LOCALE_BY_LANG[language]);
+    setMetaContent('meta[name="twitter:title"]', t.metaTitle);
+    setMetaContent('meta[name="twitter:description"]', t.metaDescription);
   }, [language]);
 }

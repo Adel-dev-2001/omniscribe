@@ -30,7 +30,7 @@ export const ResultHeader: React.FC<ResultHeaderProps> = ({
 
   return (
     <ModalHeader
-      icon={<FileCode className="w-5 h-5" />}
+      icon={<FileCode aria-hidden="true" className="w-5 h-5" />}
       iconClassName="bg-sky-100 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400"
       title={imageName}
       subtitle={statsSubtitle}

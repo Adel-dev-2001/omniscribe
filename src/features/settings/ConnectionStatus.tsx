@@ -38,7 +38,10 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
         aria-busy="true"
         className="p-3.5 rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/30 flex items-center gap-2.5 text-xs text-indigo-800 dark:text-indigo-200"
       >
-        <RefreshCw className="w-4 h-4 text-indigo-500 animate-spin flex-shrink-0" />
+        <RefreshCw
+          aria-hidden="true"
+          className="w-4 h-4 text-indigo-500 animate-spin flex-shrink-0"
+        />
         <span className="font-medium">{t.checkingConnection}</span>
       </div>
     );
@@ -51,7 +54,7 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
         className="p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 space-y-2.5 text-xs"
       >
         <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-200">
-          <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+          <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-emerald-500 flex-shrink-0" />
           <span>{t.connectionOkTitle}</span>
         </div>
 
@@ -82,7 +85,7 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
       className="p-4 rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/40 space-y-2 text-xs text-rose-900 dark:text-rose-100"
     >
       <div className="flex items-start gap-2">
-        <AlertCircle className="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5" />
+        <AlertCircle aria-hidden="true" className="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5" />
         <div className="space-y-1 min-w-0">
           <p className="font-bold">{info.title}</p>
           <p>{info.cause}</p>
@@ -100,21 +103,21 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
       <div className="flex items-center gap-2 flex-wrap pt-1 ps-6">
         {onTryDemo && (
           <Button variant="secondary" size="sm" onClick={onTryDemo}>
-            <Play className="w-3 h-3" />
+            <Play aria-hidden="true" className="w-3 h-3" />
             <span>{demoButtonLabel || t.tryDemoNoKey}</span>
           </Button>
         )}
         <Button variant="ghost" size="sm" onClick={handleCopyDiagnostics}>
           {diagCopy.status === 'copied' ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
+              <Check aria-hidden="true" className="w-3.5 h-3.5 text-emerald-500" />
               <span>{t.copiedBtn}</span>
             </>
           ) : diagCopy.status === 'failed' ? (
             <span>{t.copyFailedBtn}</span>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5" />
+              <Copy aria-hidden="true" className="w-3.5 h-3.5" />
               <span>{t.copyDiagnostics}</span>
             </>
           )}

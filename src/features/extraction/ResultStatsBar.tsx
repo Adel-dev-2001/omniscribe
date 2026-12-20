@@ -35,7 +35,7 @@ export const ResultStatsBar: React.FC<ResultStatsBarProps> = ({
           onClick={onSelectRaw}
           className={`${TAB_BASE} ${activeTab === 'raw' ? TAB_ACTIVE : TAB_INACTIVE}`}
         >
-          <AlignLeft className="w-3 h-3" />
+          <AlignLeft aria-hidden="true" className="w-3 h-3" />
           <span>{t.rawTextTab}</span>
         </button>
         <button
@@ -44,7 +44,7 @@ export const ResultStatsBar: React.FC<ResultStatsBarProps> = ({
           onClick={onSelectEdit}
           className={`${TAB_BASE} ${activeTab === 'edit' ? TAB_ACTIVE : TAB_INACTIVE}`}
         >
-          <Edit3 className="w-3 h-3" />
+          <Edit3 aria-hidden="true" className="w-3 h-3" />
           <span>{t.editTextTab}</span>
         </button>
       </div>

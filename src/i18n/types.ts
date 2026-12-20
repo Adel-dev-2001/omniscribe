@@ -30,7 +30,6 @@ export interface TranslationDictionary {
   rememberKeyLabel: string;
   rememberKeyHint: string;
   clearKeyBtn: string;
-  currentModel: string;
   modelConfigTitle: string;
   settingsSubtitle: string;
   modelCardTitle: string;
@@ -51,7 +50,9 @@ export interface TranslationDictionary {
   totalImages: string;
   queueDoneCount: string;
   queueProcessingCount: string;
+  queueProcessingCountOne: string;
   queueReadyCount: string;
+  queueReadyCountOne: string;
   queueAllDone: string;
   clearAllBtn: string;
   extractAllBtn: string;
@@ -95,7 +96,9 @@ export interface TranslationDictionary {
   exportModalTitle: string;
   defaultDocumentTitle: string;
   readyForMergeDesc: string;
+  readyForMergeDescOne: string;
   readyToConsolidateDesc: string;
+  readyToConsolidateDescOne: string;
   generatingLabel: string;
   formatLabel: string;
   formatTxtTitle: string;
